@@ -121,6 +121,9 @@ tfoot td{font-weight:700;border-bottom:none;border-top:2px solid var(--line)}
 .alert{font-size:12px;color:var(--bad);font-weight:700}
 footer{font-size:12px;color:var(--muted);display:grid;gap:6px;padding-inline:4px}
 @media (prefers-reduced-motion:no-preference){.step,.oc{transition:border-color .15s,background .15s}}
+.news li.sig{opacity:.6}
+details.ref{margin:0 0 18px}
+details.ref>summary{cursor:pointer;padding:10px 4px;font-weight:700}
 </style>
 <div class="wrap">
   <div class="eyebrow">主力籌碼追蹤 · 分點資料 2026/12/21</div>
@@ -128,7 +131,13 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px;padding-inline:4px
   <p class="verdict" id="verdict"></p>
   <section><h2>今日消息 <small id="newsd">每晚依當天分點資料自動整理；括號是佔該分點自己原本持股的比例</small></h2><ul class="news" id="news"></ul>
     <div class="tmr"><h3>下個交易日留意 <small>依今天資料自動整理：只說要看什麼、到哪裡算變化，不是買賣建議</small></h3><ul class="news" id="tmr"></ul></div></section>
-  <section><h2>現在走到哪一步 <small>主力吃 → 外資跟 → 散戶上車 → 主力跑 → 外資跑 → 散戶互踩（最近 5 個交易日；外資＝官方三大法人數字）</small></h2><div class="steps" id="steps"></div><div id="stagetxt"></div></section>
+  <section id="pinsec" hidden><h2>原主力固定追蹤 <small id="pinsub"></small></h2><div class="tbl" id="pin"></div></section>
+  <section><h2><span id="memh">主力群名單</span> <small>近 5 日買賣合計就是下面「現在走到哪一步」的主力群近 5 日；只列目前 ≥200 張（高價股改用持股市值 ≥0.5 億元）或有特殊標記的分點，成本以每日均價估算</small></h2><div class="tbl" id="mem"></div></section>
+  <section><h2>現在走到哪一步 <small>參考用（回測 10 日以上不比隨機準）：主力吃 → 外資跟 → 散戶上車 → 主力跑 → 外資跑 → 散戶互踩（最近 5 個交易日；外資＝官方三大法人數字）</small></h2><div class="steps" id="steps"></div><div id="stagetxt"></div></section>
+  <section><h2>主力、外資、其他每週買賣 <small>單位：張；其他（多為散戶）＝主力群與外資以外的所有分點</small></h2>
+    <div class="legend"><span><i style="background:var(--main)"></i><span id="lgg">主力群</span></span><span><i style="background:var(--foreign)"></i>外資</span><span><i style="background:var(--retail)"></i>其他（多為散戶）</span><span><i style="background:var(--fg);height:2px;vertical-align:3px"></i>收盤價</span></div>
+    <div class="chart" id="chart"></div></section>
+  <details class="ref"><summary>其他參考（點開看）：要盯的幾件事、洗盤價位帶</summary>
   <section><h2>要盯的幾件事 <small>燈號：綠＝正常、黃＝留意、紅＝警訊（數字仍是紅漲綠跌）</small></h2><ul class="chk" id="chk"></ul>
     <details class="howto"><summary>「集保大戶」怎麼看？（每週更新一次）</summary>
       <p>集保每週公布一次：每週最後一個營業日，持有 1,000 張以上（千張以上）、400 張以上的人數，和他們合計佔總股數的比例。同一人在不同券商的帳戶會合併計算，不管在哪家券商買都算得到。看「人數」和「持股比例」一起怎麼變：</p>
@@ -144,11 +153,7 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px;padding-inline:4px
       <p>注意：融資買的股票放在券商融資專戶，會被當成一個大戶；董監、公司派持股也算在內；一人用多個不同名字的帳戶會被算成好幾個小戶；辦現增後總股數變多，比例會被稀釋。</p>
     </details></section>
   <section><h2>洗盤價位帶 <small>技術面參考，每晚依最新資料重算</small></h2><div class="ladder" id="ladder"></div></section>
-  <section><h2>主力、外資、其他每週買賣 <small>單位：張；其他（多為散戶）＝主力群與外資以外的所有分點</small></h2>
-    <div class="legend"><span><i style="background:var(--main)"></i><span id="lgg">主力群</span></span><span><i style="background:var(--foreign)"></i>外資</span><span><i style="background:var(--retail)"></i>其他（多為散戶）</span><span><i style="background:var(--fg);height:2px;vertical-align:3px"></i>收盤價</span></div>
-    <div class="chart" id="chart"></div></section>
-  <section><h2><span id="memh">主力群名單</span> <small>近 5 日買賣合計就是上面「主力群近 5 日」；只列目前 ≥200 張（高價股改用持股市值 ≥0.5 億元）或有特殊標記的分點，成本以每日均價估算</small></h2><div class="tbl" id="mem"></div></section>
-  <section id="pinsec" hidden><h2>原主力固定追蹤 <small id="pinsub"></small></h2><div class="tbl" id="pin"></div></section>
+  </details>
   <div><h2 style="margin:4px 4px 10px">各檔一覽 <small>點一下切換</small></h2><div class="others" id="others"></div></div>
   <footer>
     <div>公開資料的統計觀察，不代表任何分點有違法行為，也不構成投資建議。</div>
@@ -184,7 +189,7 @@ function render(nm){
     +`<br><span class="mut">今天單日：${GL} <span class="num ${cls(t.g)}">${sg(t.g)}</span>${own(t.g,s.cum.g)}、外資 <span class="num ${cls(t.f)}">${sg(t.f)}</span>${own(t.f,s.cum.f)}、其他（多為散戶） <span class="num ${cls(t.o)}">${sg(t.o)}</span> 張</span>`;
   // 今日消息：冒號前的標題加粗；數字依正負上色（紅漲綠跌）
   const hl=t=>esc(t).replace(/^([^：]{2,12}：)/,'<b>$1</b>').replace(/([+\-][\d,]+)(?= 張|（|，|、|；|$)/g,m=>`<span class="num ${m[0]==='+'?'pos':'neg'}">${m}</span>`);
-  $('news').innerHTML=(s.news||[]).map(x=>`<li class="${x.k==='ev'?'ev':''}"><span>${hl(x.t)}</span></li>`).join('')||'<li><span class="mut">今天沒有資料</span></li>';
+  $('news').innerHTML=(s.news||[]).slice().sort((p,q)=>p.t.startsWith('系統訊號')-q.t.startsWith('系統訊號')).map(x=>`<li class="${x.k==='ev'?'ev':''}${x.t.startsWith('系統訊號')?' sig':''}"><span>${hl(x.t)}</span></li>`).join('')||'<li><span class="mut">今天沒有資料</span></li>';
   $('tmr').innerHTML=(s.tmr||[]).map(x=>`<li><span>${hl(x.t)}</span></li>`).join('')||'<li><span class="mut">今天沒有資料</span></li>';
   $('chk').innerHTML=s.chk.map(c=>`<li><span class="dot ${c.ok===true?'g':c.ok===false?'r':''}"></span><span>${esc(c.t)}<span class="tip">${esc(c.tip)}</span></span></li>`).join('');
   // 價位帶
@@ -220,7 +225,7 @@ function render(nm){
   // 主力群
   const r5sum=s.mem.reduce((a,r)=>a+r.r5,0);
   $('mem').innerHTML=`<table><thead><tr><th>#</th><th>分點</th><th>目前持股</th><th>最高</th><th>剩</th><th>近 5 日</th><th>估計成本</th><th>列入原因</th></tr></thead><tbody>`+
-    s.mem.map((r,i)=>`<tr><td class="num mut">${i+1}</td><td>${esc(r.n)}</td><td class="num">${r.cur.toLocaleString()}</td><td class="num mut">${r.pk.toLocaleString()}</td><td class="num">${r.keep==null?'–':Math.round(r.keep*100)+'%'}</td><td class="num ${cls(r.r5)}">${sg(r.r5)}${own(r.r5,r.cur,1)}</td><td class="num">${r.cost??'–'}</td><td class="tags"><span class="why">${esc(r.why)}</span> ${r.tags.filter(t=>true).map(t=>`<span class="tag${t.includes('重複')?' k':''}">${esc(t)}</span>`).join('')}</td></tr>`).join('')+
+    s.mem.map((r,i)=>`<tr><td class="num mut">${i+1}</td><td>${esc(r.n)}</td><td class="num">${r.cur.toLocaleString()}</td><td class="num mut">${r.pk.toLocaleString()}</td><td class="num">${r.keep==null?'–':r.cur<=0?'已出清':Math.round(r.keep*100)+'%'}</td><td class="num ${cls(r.r5)}">${sg(r.r5)}${own(r.r5,r.cur,1)}</td><td class="num">${r.cost??'–'}</td><td class="tags"><span class="why">${esc(r.why)}</span> ${r.tags.filter(t=>true).map(t=>`<span class="tag${t.includes('重複')?' k':''}">${esc(t)}</span>`).join('')}</td></tr>`).join('')+
     `</tbody><tfoot><tr><td></td><td>合計（${s.mem.length} 家）</td><td class="num">${s.tot.toLocaleString()}</td><td></td><td></td><td class="num ${cls(r5sum)}">${sg(r5sum)}${own(r5sum,s.tot,1)}</td><td></td><td class="tags mut">從 ${s.P0.slice(5).replace('-','/')} 起累計</td></tr></tfoot></table>`+
     (s.hid.k?`<div class="mut" style="font-size:12px;margin-top:6px">另有 ${s.hid.k} 家量小未列（合計 ${s.hid.cur.toLocaleString()} 張、近 5 日 ${sg(s.hid.r5)}），已算進主力群近 5 日。</div>`:'');
   $('lgg').textContent=PN?'新名單主力群':'主力群';
@@ -230,7 +235,7 @@ function render(nm){
   if(s.pin){
     $('pinsub').textContent=`名單不跟著波段換；從 ${s.pin.P0.slice(5).replace('-','/')} 起累計，剩＝目前持股 ÷ 起算以來最高持股，低於 85% 標紅。${s.pin.note}`;
     $('pin').innerHTML=`<table><thead><tr><th>分點</th><th>目前持股</th><th>最高</th><th>剩</th><th>今天</th><th>近 5 日</th><th>估計成本</th></tr></thead><tbody>`+
-      s.pin.rows.map(r=>`<tr><td>${esc(r.n)}</td><td class="num">${r.cur.toLocaleString()}</td><td class="num mut">${r.pk.toLocaleString()}</td><td class="num"${r.keep!=null&&r.keep<0.85?' style="color:var(--bad);font-weight:700"':''}>${r.keep==null?'–':Math.round(r.keep*100)+'%'}</td><td class="num ${cls(r.t)}">${r.t?sg(r.t):'沒動'}</td><td class="num ${cls(r.r5)}">${sg(r.r5)}</td><td class="num">${r.cost??'–'}</td></tr>`).join('')+`</tbody></table>`;
+      s.pin.rows.map(r=>`<tr><td>${esc(r.n)}</td><td class="num">${r.cur.toLocaleString()}</td><td class="num mut">${r.pk.toLocaleString()}</td><td class="num"${r.keep!=null&&r.keep<0.85?' style="color:var(--bad);font-weight:700"':''}>${r.keep==null?'–':r.cur<=0?'已出清':Math.round(r.keep*100)+'%'}</td><td class="num ${cls(r.t)}">${r.t?sg(r.t):'沒動'}</td><td class="num ${cls(r.r5)}">${sg(r.r5)}</td><td class="num">${r.cost??'–'}</td></tr>`).join('')+`</tbody></table>`;
   }
   $('others').innerHTML=D.show.map(k=>{const o=D.stocks[k];return `<button class="oc${k===nm?' cur':''}" data-k="${k}"><span class="nm"><span>${k}</span><span class="num ${cls(o.chg)}">${o.c.toFixed(1)} ${sg(o.chg*100,1)}%</span></span><span class="s">${o.stage.n?'①②③④⑤⑥'[o.stage.n-1]+' ':''}${esc(o.stage.t)}${o.pin?'（新名單）':''}</span>${o.pin&&o.pin.stage?`<span class="s">原主力：${o.pin.stage.n?'①②③④⑤⑥'[o.pin.stage.n-1]+' ':''}${esc(o.pin.stage.t)}</span>`:''}<span class="s mut">${o.pin?'新名單':''}主力群近 5 日 <span class="num ${cls(o.g5)}">${sg(o.g5)}</span>${own(o.g5,o.cum.g,1)}、外資 <span class="num ${cls(o.f5)}">${sg(o.f5)}</span>${own(o.f5,o.cum.f,1)}</span>${o.galert?'<span class="alert">拉抬型大戶集體出貨</span>':''}</button>`}).join('');
   document.querySelectorAll('.oc').forEach(b=>b.onclick=()=>{render(b.dataset.k);window.scrollTo({top:0,behavior:'smooth'})});
