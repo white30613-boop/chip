@@ -34,6 +34,7 @@ h1,h2{text-wrap:balance;margin:0}
 h2{font-size:16px;font-weight:700;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h2 small{font-weight:400;font-size:13px;color:var(--muted)}
 .eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted)}
+[hidden]{display:none!important}  /* 2026-12-23：section 的 display:grid 會蓋掉 hidden，濱川的原主力表因此出現在每一檔 */
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:12px;min-width:0}
 .hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 20px;padding-block:6px 2px}
 .hero h1{font-family:var(--f-disp);font-size:34px;line-height:1.1}
